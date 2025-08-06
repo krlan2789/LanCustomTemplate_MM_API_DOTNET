@@ -1,6 +1,5 @@
 using ApiGateway.CredentialService;
 using ApiGateway.CredentialService.Middlewares;
-using ApiGateway.RagService;
 using ApiGateway.UserService;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
@@ -33,7 +32,6 @@ public static class RegisterApiGateway
 		var apiGroup = endpoints.MapGroup("/api");
 		apiGroup.MapCredentialEndpointGroup();
 		apiGroup.MapUserEndpointGroup();
-		apiGroup.MapRagEndpointGroup();
 		// Map your other endpoints here
 	}
 }

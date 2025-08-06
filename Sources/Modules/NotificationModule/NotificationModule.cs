@@ -20,7 +20,7 @@ public static class NotificationModule
 		services.AddDbContextPool<NotificationDatabaseContext>(options =>
 		{
 			// options.$(DbContextOptionUsePlaceholder)
-			options.UseSqlite(connectionString?.Replace("LanBoutiqueServer", nameof(NotificationModule)));//.LogTo(Console.WriteLine, LogLevel.Information);
+			options.UseSqlite(connectionString?.Replace("DATABASE_NAME", nameof(NotificationModule)));//.LogTo(Console.WriteLine, LogLevel.Information);
 		}, 256);
 
 		services.AddScoped<INotificationReadRepository, NotificationReadRepository>();

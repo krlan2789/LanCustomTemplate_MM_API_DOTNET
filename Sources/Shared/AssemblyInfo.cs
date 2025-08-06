@@ -19,6 +19,5 @@ using System.Runtime.InteropServices;
 
 [assembly: InternalsVisibleTo("UserModule")]
 [assembly: InternalsVisibleTo("CredentialModule")]
-[assembly: InternalsVisibleTo("RagModule")]
 [assembly: InternalsVisibleTo("EventingModule")]
 [assembly: InternalsVisibleTo("NotificationModule")]

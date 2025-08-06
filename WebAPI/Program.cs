@@ -5,7 +5,6 @@ using System.Text.Json.Serialization;
 using CredentialModule;
 using EventingModule;
 using NotificationModule;
-using RagModule;
 using UserModule;
 using Shared.Abstractions;
 using Shared.Utilities;
@@ -29,10 +28,6 @@ namespace WebAPI
 			builder.Services
 				.AddUserModule(builder.Configuration)
 				.AddCredentialModule(builder.Configuration)
-				.AddRagModule(
-					builder.Configuration,
-					Path.Combine(builder.Environment.ContentRootPath, "..", "Sources", "Modules", "RagModule")
-				)
 				.AddNotificationModule(builder.Configuration)
 				.AddEventingModule();
 

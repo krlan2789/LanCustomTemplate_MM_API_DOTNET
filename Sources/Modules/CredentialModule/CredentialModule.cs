@@ -27,7 +27,7 @@ public static class CredentialModule
 		services.AddDbContextPool<CredentialDatabaseContext>(options =>
 		{
 			// options.$(DbContextOptionUsePlaceholder)
-			options.UseSqlite(connectionString?.Replace("LanBoutiqueServer", nameof(CredentialModule)));//.LogTo(Console.WriteLine, LogLevel.Information);
+			options.UseSqlite(connectionString?.Replace("DATABASE_NAME", nameof(CredentialModule)));//.LogTo(Console.WriteLine, LogLevel.Information);
 		}, 256);
 
 		// Add services to the container

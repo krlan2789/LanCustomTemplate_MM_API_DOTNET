@@ -20,7 +20,7 @@ public static class UserModule
 		services.AddDbContextPool<UserDatabaseContext>(options =>
 		{
 			// options.$(DbContextOptionUsePlaceholder)
-			options.UseSqlite(connectionString?.Replace("LanBoutiqueServer", nameof(UserModule)));//.LogTo(Console.WriteLine, LogLevel.Information);
+			options.UseSqlite(connectionString?.Replace("DATABASE_NAME", nameof(UserModule)));//.LogTo(Console.WriteLine, LogLevel.Information);
 		}, 256);
 
 		// Add Shared to the container
