@@ -1,0 +1,150 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "Laness Technology",
+    "classifications": [
+        "C#",
+        "Web",
+        "Web API",
+        "ASP.NET",
+        "ASP.NET Core",
+        "Modular Monolith",
+        "Clean Architecture"
+    ],
+    "identity": "LanessTechnology.MM.API.Templates",
+    "name": ".Laness - ASP.NET Core Modular Monolith",
+    "description": "A project template for creating modular monolith ASP.NET Core Web APIs with a simplified implementation of Clean Architecture, SOLID, DDD, CQRS, Event Bus.",
+    "shortName": "laness-webapi-mm",
+    "sourceName": "LanCustomTemplate_MM_API_DOTNET",
+    "preferNameDirectory": true,
+    "tags": {
+        "language": "C#",
+        "type": "project"
+    },
+    "symbols": {
+        "DatabaseType": {
+            "displayName": "Database Type",
+            "type": "parameter",
+            "datatype": "choice",
+            "defaultValue": "sqlite",
+            "replaces": "$(DatabaseType)",
+            "choices": [
+                {
+                    "choice": "sqlite",
+                    "displayName": "SQLite"
+                },
+                {
+                    "choice": "sqlserver",
+                    "displayName": "SQL Server"
+                },
+                {
+                    "choice": "postgresql",
+                    "displayName": "PostgreSQL"
+                }
+            ],
+            "description": "Choose the database type"
+        },
+        "GettingStartedMarkdown": {
+            "displayName": "Add Getting Started",
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "true"
+        },
+        "GuidanceMarkdown": {
+            "displayName": "Add Guidance",
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "true"
+        },
+        "DbContextOptionUse": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "$(DbContextOptionUsePlaceholder)",
+            "parameters": {
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(DatabaseType == 'sqlite')",
+                        "value": "UseSqlite"
+                    },
+                    {
+                        "condition": "(DatabaseType == 'sqlserver')",
+                        "value": "UseSqlServer"
+                    },
+                    {
+                        "condition": "(DatabaseType == 'postgresql')",
+                        "value": "UseNpgsql"
+                    }
+                ]
+            }
+        },
+        "DatabasePackageId": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "$(DatabasePackageIdPlaceholder)",
+            "parameters": {
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(DatabaseType == 'sqlite')",
+                        "value": "Microsoft.EntityFrameworkCore.Sqlite"
+                    },
+                    {
+                        "condition": "(DatabaseType == 'sqlserver')",
+                        "value": "Microsoft.EntityFrameworkCore.SqlServer"
+                    },
+                    {
+                        "condition": "(DatabaseType == 'postgresql')",
+                        "value": "Npgsql.EntityFrameworkCore.PostgreSQL"
+                    }
+                ]
+            }
+        },
+        "DatabaseConnectionStrings": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "$(DatabaseConnectionStringsPlaceholder)",
+            "parameters": {
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(DatabaseType == 'sqlite')",
+                        "value": "Data Source=DATABASE_NAME.db"
+                    },
+                    {
+                        "condition": "(DatabaseType == 'sqlserver')",
+                        "value": "Server=localhost\\SQLEXPRESS01;Database=DATABASE_NAME;Trusted_Connection=True;TrustServerCertificate=True"
+                    },
+                    {
+                        "condition": "(DatabaseType == 'postgresql')",
+                        "value": "Host=localhost;Port=5432;Database=DATABASE_NAME;Username=YOUR_DB_USERNAME;Password=YOUR_DB_PASSWORD;"
+                    }
+                ]
+            }
+        }
+    },
+    "sources": [
+        {
+            "modifiers": [
+                {
+                    "condition": "GettingStartedMarkdown == 'true'",
+                    "include": [
+                        "GETTING_STARTED.md"
+                    ]
+                },
+                {
+                    "condition": "GuidanceMarkdown == 'true'",
+                    "include": [
+                        "GUIDANCE.md"
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "./",
+            "target": "./",
+            "exclude": [
+                ".template.config/**/*"
+            ]
+        }
+    ]
+}

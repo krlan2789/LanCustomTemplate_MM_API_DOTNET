@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.*" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.*" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.*" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Modules\CredentialModule\CredentialModule.csproj" />
+        <ProjectReference Include="..\Modules\NotificationModule\NotificationModule.csproj" />
+        <ProjectReference Include="..\Modules\RagModule\RagModule.csproj" />
+        <ProjectReference Include="..\Modules\UserModule\UserModule.csproj" />
+        <ProjectReference Include="..\Shared\Shared.csproj" />
+    </ItemGroup>
+
+</Project>

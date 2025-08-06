@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>WebAPI</RootNamespace>
+		<PackageVersion>1.0.0</PackageVersion>
+		<EmbedAllSources>true</EmbedAllSources>
+		<IncludeSymbols>true</IncludeSymbols>
+		<IncludeSource>true</IncludeSource>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Antiforgery" Version="2.3.*" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.*" />
+		<PackageReference Include="Microsoft.AspNetCore.Cors" Version="2.3.*" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.*" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.*" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.*" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.*">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.*" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.*" />
+		<PackageReference Include="prometheus-net.AspNetCore" Version="8.2.*" />
+		<PackageReference Include="Scalar.AspNetCore" Version="2.4.*" />
+		<PackageReference Include="Scrutor" Version="6.1.*" />
+	</ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Sources\ApiGateway\ApiGateway.csproj" />
+        <ProjectReference Include="..\Sources\Modules\CredentialModule\CredentialModule.csproj" />
+        <ProjectReference Include="..\Sources\Modules\EventingModule\EventingModule.csproj" />
+        <ProjectReference Include="..\Sources\Modules\NotificationModule\NotificationModule.csproj" />
+        <ProjectReference Include="..\Sources\Modules\RagModule\RagModule.csproj" />
+        <ProjectReference Include="..\Sources\Modules\UserModule\UserModule.csproj" />
+        <ProjectReference Include="..\Sources\Shared\Shared.csproj" />
+    </ItemGroup>
+
+</Project>
