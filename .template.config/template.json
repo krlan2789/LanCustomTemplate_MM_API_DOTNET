@@ -13,9 +13,9 @@
     "identity": "LanessTechnology.MM.API.Templates",
     "name": ".Laness - ASP.NET Core Modular Monolith",
     "description": "A project template for creating modular monolith ASP.NET Core Web APIs with a simplified implementation of Clean Architecture, SOLID, DDD, CQRS, Event Bus.",
-    "shortName": "laness-webapi-mm",
+    "shortName": "laness-mm",
     "sourceName": "LanCustomTemplate_MM_API_DOTNET",
-    "preferNameDirectory": true,
+    "preferNameDirectory": false,
     "tags": {
         "language": "C#",
         "type": "project"
@@ -44,13 +44,15 @@
             "description": "Choose the database type"
         },
         "GettingStartedMarkdown": {
-            "displayName": "Add Getting Started",
+            "displayName": "Add GETTING_STARTED.md",
+            "description": "Add a document for working and starting with the project",
             "type": "parameter",
             "datatype": "bool",
             "defaultValue": "true"
         },
         "GuidanceMarkdown": {
-            "displayName": "Add Guidance",
+            "displayName": "Add GUIDANCE.md",
+            "description": "Add a guidance for building modular monolith project",
             "type": "parameter",
             "datatype": "bool",
             "defaultValue": "true"
@@ -124,6 +126,14 @@
     },
     "sources": [
         {
+            "source": "Sources",
+            "target": "Sources"
+        },
+        {
+            "source": "Sources/Modules",
+            "target": "Sources/Modules"
+        },
+        {
             "modifiers": [
                 {
                     "condition": "GettingStartedMarkdown == 'true'",
@@ -136,14 +146,24 @@
                     "include": [
                         "GUIDANCE.md"
                     ]
+                },
+                {
+                    "condition": "true",
+                    "exclude": [
+                        "**/[Bb]in/**",
+                        "**/[Oo]bj/**",
+                        "**/*.filelist",
+                        "**/*.user",
+                        "**/*.lock.json",
+                        ".vs/**/*",
+                        ".template.config/**/*",
+                        ".git/**/*",
+                        ".gitignore",
+                        ".gitattributes",
+                        "LICENSE",
+                        "README.md"
+                    ]
                 }
-            ]
-        },
-        {
-            "source": "./",
-            "target": "./",
-            "exclude": [
-                ".template.config/**/*"
             ]
         }
     ]

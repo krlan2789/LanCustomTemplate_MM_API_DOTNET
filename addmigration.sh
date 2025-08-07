@@ -3,8 +3,8 @@
 set -e
 
 if [ $# -lt 2 ]; then
-  echo "Usage: ./addmigration.sh <ModuleName> <MigrationName>"
-  exit 1
+	echo "Usage: ./addmigration.sh <ModuleName> <MigrationName>"
+	exit 1
 fi
 
 MODULE_NAME=$1
@@ -20,9 +20,9 @@ CONTEXT_NAME="${MODULE_NAME}DatabaseContext"
 echo "📦 Generating migration '$MIGRATION_NAME' for context '$CONTEXT_NAME'..."
 
 dotnet ef migrations add "$MIGRATION_NAME" \
-  --context "$CONTEXT_NAME" \
-  --project "$PROJECT_PATH" \
-  --startup-project "$STARTUP_PROJECT" \
-  --output-dir "$OUTPUT_DIR"
+	--context "$CONTEXT_NAME" \
+	--project "$PROJECT_PATH" \
+	--startup-project "$STARTUP_PROJECT" \
+	--output-dir "$OUTPUT_DIR"
 
 echo "✅ Migration added in $OUTPUT_DIR"

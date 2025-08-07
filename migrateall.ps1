@@ -7,9 +7,9 @@ $StartupProject = Join-Path $RootDir "WebAPI"
 
 # Define module mapping
 $modules = @(
-  "User",
-  "Credential",
-  "Notification"
+	"User",
+	"Credential",
+	"Notification"
 )
 
 foreach ($module in $modules) {
